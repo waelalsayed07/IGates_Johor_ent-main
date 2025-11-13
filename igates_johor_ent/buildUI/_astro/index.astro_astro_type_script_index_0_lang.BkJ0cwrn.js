@@ -1,0 +1,1 @@
+import{a as n,c as o,h as c}from"./ws.C_l8c_QS.js";document.addEventListener("DOMContentLoaded",()=>{n();const e=o();e.on("connect",()=>{const t=document.getElementById("debug");t&&(t.textContent="Connected"),e.emit("kiosk:ready")}),c(e)});

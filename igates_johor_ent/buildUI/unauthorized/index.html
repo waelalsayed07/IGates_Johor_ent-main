@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FFFFFF"><title>Not Authorized</title><meta name="description" content="NFident Kiosk - Secure and seamless entry management system."><link rel="canonical" href="https://nfident.com/kiosk"><meta property="og:title" content="Not Authorized"><meta property="og:description" content="NFident Kiosk - Secure and seamless entry management system."><meta property="og:type" content="website"><meta property="og:url" content="https://nfident.com/kiosk"><meta property="og:image" content="https://nfident.com/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Not Authorized"><meta name="twitter:description" content="NFident Kiosk - Secure and seamless entry management system."><meta name="twitter:image" content="https://nfident.com/logo.png"><link rel="icon" type="image/png" href="/logo.png"><link rel="stylesheet" href="/_astro/authorized.QhGtCmTa.css"></head> <body class="min-h-screen bg-gray-500 flex items-center justify-center p-2"> <main class="w-full max-w-[1024px] h-full min-h-[220px] sm:h-[750px]  bg-[#FFFFFF] rounded-md shadow-xl overflow-hidden flex flex-col"> <header class="px-3 sm:px-6 py-2 sm:py-4 bg-[#FBFBFB] flex items-center border-b border-b-[#E8E8E8]"> <img src="/logo.png" alt="NFident" class="h-6 sm:h-8 w-auto"> </header> <div id="testbar" class="hidden fixed bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]"> <div class="rounded-xl sm:rounded-2xl shadow-lg border bg-white px-2 sm:px-4 py-2 sm:py-3 flex flex-wrap gap-1 sm:gap-2 items-center text-xs sm:text-sm"> <span class="text-[10px] sm:text-xs font-semibold text-slate-500 mr-1 sm:mr-2">TEST</span> <!-- تنقّل صفحات --> <a href="/" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] sm:text-sm">Logo</a> <a href="/scan" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] sm:text-sm">Scan</a> <a href="/waiting" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] sm:text-sm">Waiting</a> <a href="/authorized" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] sm:text-sm">Auth</a> <a href="/unauthorized" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] sm:text-sm">No Auth</a> <span class="w-px h-3 sm:h-5 bg-slate-200 mx-0.5 sm:mx-1"></span> <!-- إشارات سوكِت --> <button data-emit="kiosk:ready" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] sm:text-sm">ready</button> <button data-emit="deal:new" data-payload="{&quot;plateNumber&quot;:&quot;3212&quot;,&quot;plateCode&quot;:&quot;أ ٦ ٤&quot;}" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] sm:text-sm">deal</button> <button data-emit="qr:scanned" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] sm:text-sm">QR</button> <button data-emit="decision" data-payload="{&quot;authorized&quot;:true,&quot;id&quot;:1234}" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-green-50 hover:bg-green-100 text-green-700 text-[10px] sm:text-sm">✅</button> <button data-emit="decision" data-payload="{&quot;authorized&quot;:false,&quot;id&quot;:4321}" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-red-50 hover:bg-red-100 text-red-700 text-[10px] sm:text-sm">❌</button> <button data-emit="cycle:reset" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-700 text-[10px] sm:text-sm">reset</button> <span class="w-px h-3 sm:h-5 bg-slate-200 mx-0.5 sm:mx-1"></span> <button id="toggleTest" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] sm:text-xs">Hide</button> </div> </div> <script type="module">
+  const KEY = "nfident:test";
+  const bar = document.getElementById("testbar");
+
+  function isTest() {
+    return sessionStorage.getItem(KEY) === "1";
+  }
+  function setTest(v) {
+    if (v) {
+      sessionStorage.setItem(KEY, "1");
+    } else {
+      sessionStorage.removeItem(KEY);
+    }
+    renderBar();
+  }
+  function renderBar() {
+    bar.classList.toggle("hidden", !isTest());
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // 1) param check
+    const url = new URL(location.href);
+    if (url.searchParams.get("test") === "1") setTest(true);
+    if (url.searchParams.get("test") === "0") setTest(false);
+    renderBar();
+
+    // 2) hotkey: Ctrl + Alt + T
+    let lastToggle = 0;
+
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.altKey && (e.key === "t" || e.key === "T")) {
+        e.preventDefault();
+        setTest(true); // إظهار فقط
+      }
+      if (e.ctrlKey && e.altKey && (e.key === "y" || e.key === "Y")) {
+        e.preventDefault();
+        setTest(false); // إخفاء فقط
+      }
+    });
+
+    // 3) button inside bar
+    document.getElementById("toggleTest")?.addEventListener("click", () => {
+      setTest(false);
+    });
+  });
+</script> <section class="flex-1 px-4 sm:px-8 md:px-12 lg:px-24 py-4 sm:py-8 md:py-12 lg:py-16">  <div class="w-full bg-[#FBFBFB] border-b border-b-[#E8E8E8] rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 flex flex-col items-center gap-2 sm:gap-4 lg:gap-6"> <div class="w-full rounded-xl sm:rounded-2xl max-w-full text-center flex flex-col items-center gap-2 sm:gap-4 lg:gap-6"> <img src="/unauthorized.png" alt="Unauthorized" class="w-13 h-13 sm:w-28 sm:h-28 lg:w-85 lg:h-85"> <h2 class="text-base sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#AF1D1D] mb-1 sm:mb-2">
+"Not Authorized"
+</h2> <div data-layer="Line 18" class="Line18 self-stretch h-0 outline-1 outline-offset-[-0.50px] outline-gray-200"></div> <p class="text-sm sm:text-lg md:text-xl lg:text-3xl font-medium text-[#0A3B5C]">
+Please Contact The Operator
+</p>  </div> </div> <script type="module" src="/_astro/unauthorized.astro_astro_type_script_index_0_lang.CWLMIcVy.js"></script>  </section> </main> </body></html>

@@ -1,0 +1,1 @@
+import{g as a,c,h as d}from"./ws.C_l8c_QS.js";document.addEventListener("DOMContentLoaded",()=>{const e=a(),t=document.getElementById("plateNumber"),n=document.getElementById("plateCode");t&&(t.textContent=e.number),n&&(n.textContent=e.code);const o=c();d(o)});
