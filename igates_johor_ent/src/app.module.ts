@@ -29,6 +29,7 @@ import { HardwareManagerModule } from './hardware/manager/hardwareManager.module
 import { HardwareManager } from './hardware/manager/hardwareManager.service';
 import { StorageModule } from './storage.module';
 import { PLCModule } from './hardware/plcHardware/plc.module';
+
 @Module({
   imports: [
     RecoveryModule,
